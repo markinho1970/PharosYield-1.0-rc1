@@ -29,7 +29,7 @@ Agent: executes strategy based on the data
 ## Invoke via JSON-RPC
 
 ```bash
-curl -X POST https://192.168.1.66:4020/rpc \
+curl -X POST https://pharosyield.ekem.com.br:4020/rpc \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"getYields","params":{"threshold":5}}'
 ```
@@ -38,7 +38,7 @@ curl -X POST https://192.168.1.66:4020/rpc \
 
 Discoverable by any A2A-compatible agent:
 ```
-GET https://192.168.1.66:4020/.well-known/agent-card.json
+GET https://pharosyield.ekem.com.br:4020/.well-known/agent-card.json
 ```
 
 ## Tech stack

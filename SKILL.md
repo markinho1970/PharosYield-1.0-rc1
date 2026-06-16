@@ -22,8 +22,8 @@ metadata:
   chain: Pharos Pacific Ocean Mainnet
   chainId: 1672
   rpc: https://rpc.pharos.xyz
-  endpoint: https://192.168.1.66:4020
-  agentCard: https://192.168.1.66:4020/.well-known/agent-card.json
+  endpoint: https://pharosyield.ekem.com.br:4020
+  agentCard: https://pharosyield.ekem.com.br:4020/.well-known/agent-card.json
   certik: pending
 ---
 
@@ -50,7 +50,7 @@ Invoke this skill whenever:
 
 ## JSON-RPC interface
 
-**Endpoint:** `POST https://192.168.1.66:4020/rpc`
+**Endpoint:** `POST https://pharosyield.ekem.com.br:4020/rpc`
 
 ### getYields
 

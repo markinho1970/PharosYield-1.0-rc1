@@ -1,29 +1,16 @@
 import express from 'express';
 import cors from 'cors';
-import https from 'https';
 import http from 'http';
-import fs from 'fs';
-import path from 'path';
 import { fetchPharosPools } from './defillama';
 import { getChainInfo } from './rpc';
 
 const app = express();
-const PORT = 4020;
-
-const SSL_CERT = path.join(__dirname, '../ssl/cert.pem');
-const SSL_KEY  = path.join(__dirname, '../ssl/key.pem');
+const PORT = 4019; // nginx proxies 4020 SSL → 4019 HTTP
 
 app.use(cors());
 app.use(express.json());
-app.use(express.static(path.join(__dirname, '../public')));
+app.use(express.static(require('path').join(__dirname, '../public')));
 
-// Redireciona HTTP → HTTPS
-app.use((req, res, next) => {
-  if (!req.secure) {
-    return res.redirect(301, `https://${req.headers.host}${req.url}`);
-  }
-  next();
-});
 
 app.get('/api/yields', async (req, res) => {
   try {
@@ -61,7 +48,7 @@ app.get('/.well-known/agent-card.json', (_req, res) => {
     name: 'PharosYield',
     description: 'DeFi yield monitor for Pharos Network. Returns ranked yield opportunities across liquidity pools and lending markets.',
     version: '1.0.0',
-    url: 'https://192.168.1.66:4020',
+    url: 'https://pharosyield.ekem.com.br:4020',
     skills: [
       {
         id: 'getYields',
@@ -86,8 +73,8 @@ app.get('/.well-known/agent-card.json', (_req, res) => {
       },
     ],
     endpoints: [
-      { protocol: 'JSONRPC', url: 'https://192.168.1.66:4020/rpc' },
-      { protocol: 'REST', url: 'https://192.168.1.66:4020/api/yields' },
+      { protocol: 'JSONRPC', url: 'https://pharosyield.ekem.com.br:4020/rpc' },
+      { protocol: 'REST', url: 'https://pharosyield.ekem.com.br:4020/api/yields' },
     ],
     security: { readOnly: true, noPrivateKeys: true, noUserData: true },
     network: { name: 'Pharos Pacific Ocean Mainnet', chainId: 1672 },
@@ -140,16 +127,6 @@ app.post('/rpc', async (req, res) => {
   }
 });
 
-if (fs.existsSync(SSL_CERT) && fs.existsSync(SSL_KEY)) {
-  const sslOptions = {
-    cert: fs.readFileSync(SSL_CERT),
-    key: fs.readFileSync(SSL_KEY),
-  };
-  https.createServer(sslOptions, app).listen(PORT, () => {
-    console.log(`PharosYield running at https://localhost:${PORT}`);
-  });
-} else {
-  http.createServer(app).listen(PORT, () => {
-    console.log(`PharosYield running at http://localhost:${PORT} (no SSL)`);
-  });
-}
+http.createServer(app).listen(PORT, () => {
+  console.log(`PharosYield running at http://0.0.0.0:${PORT} (public: https://pharosyield.ekem.com.br:4020)`);
+});
