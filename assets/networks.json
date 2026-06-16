@@ -1,0 +1,26 @@
+{
+  "pharos": {
+    "name": "Pharos Pacific Ocean Mainnet",
+    "chainId": 1672,
+    "rpcUrl": "https://rpc.pharos.xyz",
+    "explorer": "https://pharosscan.xyz",
+    "nativeCurrency": { "name": "PROS", "symbol": "PROS", "decimals": 18 },
+    "protocols": {
+      "faroswap": {
+        "name": "FaroSwap",
+        "type": "dex",
+        "defillama_id": "faroswap"
+      },
+      "zenithswap": {
+        "name": "Zenith Swap",
+        "type": "dex",
+        "defillama_id": "zenith-swap"
+      },
+      "elfi": {
+        "name": "ELFi Protocol",
+        "type": "lending",
+        "defillama_id": "elfi"
+      }
+    }
+  }
+}

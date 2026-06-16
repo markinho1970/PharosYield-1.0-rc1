@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PharosYield — DeFi Yield Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <header>
+    <div class="logo">
+      <div class="logo-icon">⬡</div>
+      <div>
+        <span class="logo-name">PharosYield</span>
+        <span class="logo-tag">DeFi Monitor</span>
+      </div>
+    </div>
+    <div class="chain-status" id="chainStatus">
+      <span class="status-dot"></span>
+      <span id="statusText">Connecting...</span>
+    </div>
+    <div class="header-right">
+      <div class="block-info">
+        <span class="block-label">BLOCK</span>
+        <span class="block-num" id="blockNum">—</span>
+      </div>
+      <button class="refresh-btn" id="refreshBtn" onclick="fetchYields()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        Refresh
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Yield <span class="gradient-text">Intelligence</span></h1>
+      <p>Real-time DeFi opportunities on Pharos Network — powered by on-chain data</p>
+    </section>
+
+    <div class="controls-bar">
+      <div class="threshold-control">
+        <label>Min APY Threshold</label>
+        <div class="slider-wrap">
+          <input type="range" id="thresholdSlider" min="0" max="50" step="0.5" value="1" oninput="updateThreshold(this.value)" />
+          <span class="threshold-val" id="thresholdVal">1.0%</span>
+        </div>
+      </div>
+      <div class="filter-chips">
+        <button class="chip active" onclick="setFilter('all', this)">All</button>
+        <button class="chip" onclick="setFilter('low', this)">Low Risk</button>
+        <button class="chip" onclick="setFilter('medium', this)">Medium</button>
+        <button class="chip" onclick="setFilter('high', this)">High</button>
+      </div>
+      <div class="auto-refresh">
+        <label class="toggle-label">
+          <input type="checkbox" id="autoRefresh" onchange="toggleAutoRefresh(this.checked)" />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          Auto-refresh 30s
+        </label>
+      </div>
+    </div>
+
+    <div class="stats-row" id="statsRow">
+      <div class="stat-card">
+        <div class="stat-label">Opportunities</div>
+        <div class="stat-value" id="statCount">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Best APY</div>
+        <div class="stat-value green" id="statBest">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total TVL</div>
+        <div class="stat-value" id="statTvl">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Last Updated</div>
+        <div class="stat-value small" id="statTime">—</div>
+      </div>
+    </div>
+
+    <div id="loadingState" class="loading-state">
+      <div class="spinner"></div>
+      <p>Scanning Pharos Network...</p>
+    </div>
+
+    <div id="poolsGrid" class="pools-grid hidden"></div>
+
+    <div id="emptyState" class="empty-state hidden">
+      <div class="empty-icon">◎</div>
+      <h3>No opportunities found</h3>
+      <p>Lower the threshold or check back when new pools are listed.</p>
+    </div>
+  </main>
+
+  <footer>
+    <span>PharosYield Skill v1.0.0</span>
+    <span>Chain ID: 1672 · <a href="https://pharosscan.xyz" target="_blank">pharosscan.xyz ↗</a></span>
+    <span>Powered by <strong>Pharos Network</strong></span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
