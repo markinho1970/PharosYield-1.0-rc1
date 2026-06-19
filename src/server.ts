@@ -7,12 +7,29 @@ import { getChainInfo } from './rpc';
 const app = express();
 const PORT = 4019; // nginx proxies 4020 SSL → 4019 HTTP
 
+// Simple in-memory rate limiter: max 20 requests per minute per IP
+const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
+function rateLimit(req: express.Request, res: express.Response, next: express.NextFunction) {
+  const ip = req.ip ?? 'unknown';
+  const now = Date.now();
+  const entry = rateLimitMap.get(ip);
+  if (!entry || entry.resetAt < now) {
+    rateLimitMap.set(ip, { count: 1, resetAt: now + 60_000 });
+    return next();
+  }
+  if (entry.count >= 20) {
+    return res.status(429).json({ error: 'Too many requests. Please wait before retrying.' });
+  }
+  entry.count++;
+  return next();
+}
+
 app.use(cors());
 app.use(express.json());
 app.use(express.static(require('path').join(__dirname, '../public')));
 
 
-app.get('/api/yields', async (req, res) => {
+app.get('/api/yields', rateLimit, async (req, res) => {
   try {
     const threshold = parseFloat(req.query.threshold as string) || 0;
     const [opportunities, chainInfo] = await Promise.all([
@@ -82,7 +99,7 @@ app.get('/.well-known/agent-card.json', (_req, res) => {
 });
 
 // JSON-RPC 2.0 endpoint — standard A2A invocation
-app.post('/rpc', async (req, res) => {
+app.post('/rpc', rateLimit, async (req, res) => {
   const { jsonrpc, id, method, params = {} } = req.body;
 
   if (jsonrpc !== '2.0') {

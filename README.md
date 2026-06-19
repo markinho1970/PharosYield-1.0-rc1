@@ -53,6 +53,23 @@ GET https://pharosyield.ekem.com.br:4020/.well-known/agent-card.json
 Read-only skill. No private keys. No user data collected.
 CertiK Skill Scanner compliant.
 
+## Risk Assessment
+
+PharosYield uses a multi-signal risk model to protect agents from malicious pools — including scam pools that inflate TVL to appear safe.
+
+Each pool is scored across four independent signals:
+
+| Signal | What it detects |
+|--------|----------------|
+| **APY level** | APY > 200% flagged as suspicious; APY > 50% adds risk |
+| **Reward inflation** | If reward APY represents > 80% of total APY, yield is unsustainable |
+| **TVL size** | Low TVL pools carry higher risk of low liquidity or exit |
+| **TVL + APY combo** | High TVL with high APY is a classic malicious pool pattern |
+
+A pool with artificially inflated TVL and a flashy APY will score high risk — not low risk — regardless of pool size.
+
+> **v1.1.0 — June 2026:** Risk model upgraded from single-factor (TVL only) to multi-signal scoring following security review feedback. DeFiLlama responses are now cached for 5 minutes and API endpoints are rate-limited to 20 requests/minute per IP.
+
 ## Network
 
 - **Chain:** Pharos Pacific Ocean Mainnet
